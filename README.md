@@ -4,15 +4,17 @@ A React-based frontend application that integrates with an external authenticati
 
 ## 🚀 Live Demo
 
-- **Deployment:** [Your Vercel URL will be here after deployment]
-- **Repository:** [Your GitHub Repository Link]
+- **Deployment:** [https://authentication-api-iota.vercel.app/](https://authentication-api-iota.vercel.app/)
+- **Repository:** [https://github.com/Rehmanafaiz/Authentication-API](https://github.com/Rehmanafaiz/Authentication-API)
 
 ## 📋 Project Overview
+
 
 This project implements a complete authentication flow with the following features:
 
 - **Secure Login Form** - User authentication with email/password
-- **JWT Token Management** - Automatic token storage and validation  
+- **Forgot Password** - Send password reset email with OTP via API
+- **JWT Token Management** - Automatic token storage and validation
 - **User Data Display** - Decoded token information on welcome screen
 - **Protected Routes** - Route protection based on authentication status
 - **Logout Functionality** - Secure token cleanup and redirect
@@ -34,6 +36,7 @@ This project implements a complete authentication flow with the following featur
 src/
 ├── components/
 │   ├── Login.jsx          # Login form component
+│   ├── ForgotPassword.jsx # Forgot password/reset page
 │   └── Welcome.jsx        # Welcome screen with user data
 ├── context/
 │   └── AuthContext.js     # Authentication context and state management
@@ -109,23 +112,36 @@ src/
 https://os-project-server.vercel.app/
 ```
 
+
 ### Endpoints Used
 - `POST /auth/login` - User authentication
+- `POST /auth/forgotpassword` - Send password reset email (OTP)
 - `GET /auth/profile` - Get user profile (if available)
 - `GET /auth/verify` - Token verification (if available)
 
 ### Request Format
+
 ```javascript
 // Login Request
 {
-  "email": "user@example.com",
-  "password": "userpassword"
+   "email": "user@example.com",
+   "password": "userpassword"
 }
 
-// Expected Response
+// Forgot Password Request
 {
-  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
-  "user": { /* user data */ }
+   "email": "user@example.com"
+}
+
+// Expected Login Response
+{
+   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+   "user": { /* user data */ }
+}
+
+// Expected Forgot Password Response
+{
+   "message": "Reset email sent! Please check your inbox."
 }
 ```
 
@@ -133,6 +149,7 @@ https://os-project-server.vercel.app/
 
 ### Test Credentials
 Use the credentials provided by your API documentation or create a test account.
+
 
 ### Testing Steps
 
@@ -142,19 +159,25 @@ Use the credentials provided by your API documentation or create a test account.
    - Verify successful redirect to welcome screen
    - Check that user data is displayed correctly
 
-2. **Token Management:**
+2. **Forgot Password Flow:**
+   - On the login page, click "Forgot Password?"
+   - Enter your email address
+   - Submit the form
+   - Check for a success message and verify you receive a reset email (if API is working)
+
+3. **Token Management:**
    - Open browser DevTools → Application → Local Storage
    - Verify token is stored after login
    - Refresh the page and verify user stays logged in
    - Check token expiry countdown
 
-3. **Logout Flow:**
+4. **Logout Flow:**
    - Click logout button
    - Confirm in dialog
    - Verify redirect to login screen
    - Check that token is removed from localStorage
 
-4. **Route Protection:**
+5. **Route Protection:**
    - Try accessing `/welcome` without login
    - Verify redirect to login screen
    - Login and try accessing login page
@@ -244,7 +267,7 @@ For issues or questions:
 ## 🔄 Future Enhancements
 
 - [ ] Registration functionality
-- [ ] Password reset feature
+- [x] Password reset feature (Forgot Password)
 - [ ] Profile editing
 - [ ] Remember me option
 - [ ] Multi-factor authentication
