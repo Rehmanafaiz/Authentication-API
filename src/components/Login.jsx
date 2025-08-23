@@ -214,7 +214,24 @@ const Login = () => {
             </div>
           )}
         </form>
-        
+        <div style={{ marginTop: '10px', textAlign: 'right' }}>
+          <button
+            type="button"
+            style={{
+              background: 'none',
+              border: 'none',
+              color: '#667eea',
+              textDecoration: 'underline',
+              cursor: 'pointer',
+              fontSize: '13px',
+              padding: 0
+            }}
+            onClick={() => navigate('/forgot-password')}
+            disabled={loading}
+          >
+            Forgot Password?
+          </button>
+        </div>
         <div style={{ marginTop: '20px', textAlign: 'center', color: '#666' }}>
           <small>
             Use your credentials to access the authentication system

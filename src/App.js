@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { AuthProvider, useAuth } from './context/AuthContext';
 import Login from './components/Login';
 import Welcome from './components/Welcome';
+import ForgotPassword from './components/ForgotPassword';
 
 function ProtectedRoute({ children }) {
   const { user } = useAuth();
@@ -37,6 +38,14 @@ function App() {
               } 
             />
             <Route path="/" element={<Navigate to="/login" />} />
+            <Route 
+              path="/forgot-password" 
+              element={
+                <PublicRoute>
+                  <ForgotPassword />
+                </PublicRoute>
+              }
+            />
           </Routes>
         </div>
       </Router>
